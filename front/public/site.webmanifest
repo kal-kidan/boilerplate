@@ -1,0 +1,17 @@
+{
+  "name": "Boilerplate",
+  "short_name": "Boilerplate",
+  "description": "Boilerplate — full-stack starter with Google auth and Polar billing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#1a36b1",
+  "icons": [
+    {
+      "src": "/flyer-inside-p-and-no-bg.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

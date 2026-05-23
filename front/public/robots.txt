@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /home
+Allow: /insights
+Allow: /auth
+Allow: /terms
+Allow: /privacy
+
+Disallow: /dashboard
+Disallow: /setup
+Disallow: /analysis
+Disallow: /chat
+Disallow: /onboarding
+Disallow: /plan
+Disallow: /settings
+
+Sitemap: https://pitchai.tera.best/sitemap.xml

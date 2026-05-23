@@ -1,0 +1,13 @@
+/* This file is kept for any additional custom styles */
+/* Main Tailwind styles are imported in styles.css */
+
+/* Hide scrollbars for inner elements (while keeping scroll functional if needed) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Note: Avoid hiding scrollbars globally; scope with .no-scrollbar only */

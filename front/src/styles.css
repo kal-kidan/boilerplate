@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply min-h-dvh overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800
+           text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl
+           transform hover:scale-105 transition-all duration-200 ease-in-out
+           focus:outline-none focus:ring-4 focus:ring-blue-500/50;
+  }
+
+  .file-upload-area {
+    @apply border-2 border-dashed border-gray-300 rounded-2xl p-12
+           hover:border-blue-400 hover:bg-blue-50 transition-all duration-200
+           cursor-pointer bg-white shadow-lg hover:shadow-xl;
+  }
+
+  .file-upload-area.drag-over {
+    @apply border-blue-500 bg-blue-50;
+  }
+
+  .international-phone-field.PhoneInput {
+    @apply flex items-center gap-2;
+  }
+
+  .international-phone-field .PhoneInputCountry {
+    @apply mr-1 shrink-0;
+  }
+
+  .international-phone-field .PhoneInputCountrySelect {
+    @apply cursor-pointer;
+  }
+
+  .international-phone-field .PhoneInputCountryIcon {
+    @apply h-4 w-6 overflow-hidden rounded-sm shadow-sm;
+  }
+
+  .international-phone-field[aria-invalid='true'] {
+    @apply border-rose-300 ring-rose-100;
+  }
+}
+
+/* Simple, native scrollbar styling for chat history */
+
+/* Firefox */
+.simple-scrollbar {
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: rgba(100, 116, 139, 0.6) transparent; /* thumb | track */
+  overscroll-behavior: contain; /* prevent bubbling to body */
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+.simple-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.simple-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.simple-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.6); /* slate-500-ish */
+  border-radius: 9999px;
+  border: 2px solid transparent; /* makes the thumb slimmer */
+  background-clip: padding-box;
+}
+.simple-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.8);
+}
+
+/* Dark mode tweak (optional) */
+.dark .simple-scrollbar {
+  scrollbar-color: rgba(148, 163, 184, 0.6) transparent; /* slate-400 */
+}
+.dark .simple-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.6);
+}
+.dark .simple-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.8);
+}
+
+/* Hide global (page) scrollbars and stop overscroll while chat is open */
+.scroll-locked {
+  /* Prevent scroll chaining to parent (useful on touch devices) */
+  overscroll-behavior: none;
+  /* Firefox: hide scrollbar */
+  scrollbar-width: none;
+}
+/* WebKit: hide scrollbar */
+.scroll-locked::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-enter 0.22s ease-out;
+}
+
+@keyframes homeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+.vercel/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/env.*.example
+cloudrun.env.yaml
+src/env/env.development
+src/env/env.production
+apis/src/env/env.development
+apis/src/env/env.production
+src/env
+env
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test
+coverage/
